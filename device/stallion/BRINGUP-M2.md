@@ -522,3 +522,12 @@ The boot of the 12-03 evening entry ran until the battery was flat. After chargi
 - **The ultrawide's rotation** [V]: upside down at 270 in omacam, upright at 90 (the owner, with 90 set in omacam's lens table). It is the same part as the front camera (an IMX712), mounted the other way round: `cameras.dtso` and linux-omamobile#327's board file now give the ultrawide 90; main and front stay at 270.
 - **Tearing while panning:** 60 raw frames at 30 fps while the owner panned had no torn or corrupt rows (a row-by-row check against the same-colour rows around each one), so what the owner sees comes after the sensor and the receiver: in the image processor or the app's preview, not in the kernel.
 - **Black level** [V]: the darkest 0.01 % of raw samples read 63 to 64 in every colour, so 64 is right; the lifted blacks in the owner's photos come from the processing (the tuning's shadow lift), not from the sensor's offset.
+
+### 2026-12-25: the panel on the TG4C's published values
+
+`panel-google-tg4c.c` as in linux-omamobile#326's last head (9bea28664, merged 2026-12-27), built as a module for the kernel on the phone (`7.3.0-rc6-omamobile-push1-g91fafdd6922a-dirty`, a local test kernel with the 10a's series) and loaded at a fresh boot. So this checks the driver, not a full build of the merged tree.
+
+- **The boot** [V]: `running`, no failed unit; panel ID `40 a0 00 35`, `max_brightness` 3628.
+- **Brightness** [V]: 22 levels from 1 to 3628 and back down to 1, among them both sides of the 2186 and 2774 LHBM thresholds, with the display confirmed on at each level: every write accepted, no kernel message, 3629 refused. A second run after the unlock, 28 to 3628 and back in steps of 200, also without an error.
+- **Fingerprint** [V]: the owner unlocked the lock screen with one touch, matched on the first try at the default level, 1829. That is the lowest LHBM set (`87 04`); the other three weren't tried with a finger.
+- **Not measured:** the light output, so nothing here compares the levels with stock's.
